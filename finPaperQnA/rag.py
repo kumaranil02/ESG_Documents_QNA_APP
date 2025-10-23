@@ -22,7 +22,7 @@ model = SentenceTransformer('all-MiniLM-L6-v2')  #('FinLang/finance-embeddings-i
 
 # Create an Elasticsearch client instance
 def get_elasticsearch_client(retries=5, delay=5):
-    es_host = os.getenv('ELASTICSEARCH_HOST')
+    es_host = os.getenv("ELASTICSEARCH_HOST", "elasticsearch")
     es_port = int(os.getenv('ELASTICSEARCH_PORT'))
 
     for attempt in range(retries):

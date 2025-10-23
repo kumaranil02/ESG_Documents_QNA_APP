@@ -7,8 +7,6 @@ services:
     depends_on:
       elasticsearch:
         condition: service_healthy
-      db:
-        condition: service_started
     ports:
       - "8501:8501"
     env_file:
@@ -20,9 +18,9 @@ services:
     image: postgres:16
     container_name: finqna_db
     environment:
-      - POSTGRES_USER=${DB_USER}
-      - POSTGRES_PASSWORD=${DB_PASSWORD}
-      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=testuser
+      - POSTGRES_PASSWORD=testpass
+      - POSTGRES_DB=testdb
     ports:
       - "5432:5432"
     volumes:
@@ -38,7 +36,7 @@ services:
     ports:
       - "9200:9200"
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:9200 || exit 1"]
+      test: ["CMD-SHELL", "curl -f http://elasticsearch:9200 || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 10

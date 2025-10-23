@@ -17,6 +17,7 @@ psycopg2-binary = "*"
 python-dotenv = "*"
 pycryptodome = "*"
 matplotlib = "*"
+torch = {version = "==2.1.0+cpu", index = "https://download.pytorch.org/whl/cpu"}
 
 [dev-packages]
 tqdm = "*"

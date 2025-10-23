@@ -13,7 +13,7 @@ if 'feedback' not in st.session_state:
     st.session_state['feedback'] = None
 
 def main():
-    st.title("InvestIQ - Financial Research Q&A Application")
+    st.title("Your Domain - Research Q&A Application")
 
     # Input box for the question
     st.session_state['question'] = st.text_input("Enter your question:")

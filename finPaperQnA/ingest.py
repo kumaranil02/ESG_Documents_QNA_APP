@@ -18,7 +18,7 @@ client = OpenAI(
     api_key=os.getenv("OPENAI_API_KEY"),
 )
 
-dataPath = "../data/papers"
+dataPath = "../data/papers"  # Update path if needed
 processedPapersPath = "../data/research_papers.json"
 
 

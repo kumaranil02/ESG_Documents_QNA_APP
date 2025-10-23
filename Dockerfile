@@ -5,8 +5,9 @@ FROM python:3.10-slim
 # Set the working directory
 WORKDIR /app
 
+COPY .envrc .env
+
 # Copy the app code
-COPY Pipfile.lock /app/
 COPY Pipfile /app/
 COPY /data/research_papers.json /data/research_papers.json
 COPY /finPaperQnA/app.py /app/
@@ -15,8 +16,9 @@ COPY /finPaperQnA/ingest.py /app/
 COPY /finPaperQnA/rag.py /app/
 
 # Install dependencies
-RUN pip install pipenv && \
-  pipenv install --deploy --system 
+COPY requirements.txt /app/
+RUN pip install --upgrade pip && \
+    pip install -r requirements.txt --default-timeout=100 --retries=10 -i https://pypi.python.org/simple
 
   
 # Expose the Streamlit default port
